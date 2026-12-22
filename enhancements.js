@@ -36,7 +36,7 @@
     if(['orders','productsAdmin','expenses','settings'].includes(t)) renderAdmin();
   };
 
-  function inv(p){return db.inventory[p.id]||(db.inventory[p.id]={tracked:false,stock:0});}
+  function inv(p){db.inventory=db.inventory||{};return db.inventory[p.id]||(db.inventory[p.id]={tracked:false,stock:0});}
   function renderInventory(){
     document.getElementById('inventoryRows').innerHTML=db.products.map(p=>{
       const v=inv(p);
