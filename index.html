@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#173d31"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="enhancements.css">
 <title>BITE 咬一口｜点餐与经营</title>
 <style>
 :root{--green:#173d31;--green2:#285746;--orange:#df6b35;--cream:#f7f4ec;--paper:#fffdf8;--ink:#242923;--muted:#777b72;--line:#e7e2d7;--red:#bd4938;--shadow:0 8px 28px #24372a12}
@@ -69,4 +70,6 @@ function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"appli
 document.getElementById("homeBtn").onclick=()=>showShop();document.getElementById("adminBtn").onclick=()=>showLogin();document.getElementById("checkoutBtn").onclick=checkout;document.getElementById("loginBtn").onclick=()=>{if(document.getElementById("pinInput").value===db.pin){adminOn=true;showAdmin()}else document.getElementById("loginError").textContent="密码不正确，请重试"};document.getElementById("logoutBtn").onclick=()=>{adminOn=false;showShop()};document.getElementById("pinInput").onkeydown=e=>{if(e.key==="Enter")document.getElementById("loginBtn").click()};document.getElementById("adminTabs").onclick=e=>{let b=e.target.closest("[data-tab]");if(b)adminTab(b.dataset.tab)};document.getElementById("newProduct").onclick=()=>editProduct(null);document.getElementById("addExpense").onclick=addExpense;document.getElementById("savePin").onclick=()=>{let p=document.getElementById("newPin").value.trim();if(p.length<4)return toast("新密码至少4位");db.pin=p;save();document.getElementById("newPin").value="";toast("管理密码已修改")};document.getElementById("exportData").onclick=exportData;document.getElementById("importData").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.products||!x.orders||!x.expenses)throw Error();if(confirm("导入将覆盖当前本机数据，确定继续？")){db=x;save();renderShop();renderAdmin();toast("备份恢复成功")}}catch(err){toast("文件格式不正确，无法导入")}};r.readAsText(f)};document.getElementById("resetData").onclick=()=>{if(confirm("确定恢复初始商品并清空本机订单和支出？请先导出备份！")){db={products:seed,orders:[],expenses:[],pin:"1688"};save();renderShop();renderAdmin();toast("已恢复初始数据")}};document.getElementById("clearOld").onclick=()=>{if(confirm("删除所有已完成订单？建议先导出备份。")){db.orders=db.orders.filter(o=>o.status!=="已完成");save();renderOrders()}};document.getElementById("refreshReport").onclick=renderReport;
 let today=new Date().toLocaleDateString("en-CA");document.getElementById("expenseDate").value=today;document.getElementById("reportFrom").value=today.slice(0,8)+"01";document.getElementById("reportTo").value=today;renderShop();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script></body></html>
+</script>
+<script src="enhancements.js"></script>
+</body></html>
