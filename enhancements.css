@@ -1,0 +1,43 @@
+:root{--green:#173d31;--green2:#285746;--orange:#d96c3b;--cream:#f8f7f3;--paper:#fff}
+body{background:#f8f7f3}
+.top{padding:15px max(22px,calc((100% - 1180px)/2));box-shadow:0 2px 18px #10291d12}
+.brand{font-size:21px;letter-spacing:1.2px}
+.wrap{max-width:1180px;padding:24px 22px 110px}
+.hero{background:linear-gradient(115deg,#173d31,#285746);border-radius:22px;padding:30px 34px;min-height:142px}
+.hero h1{font-size:29px;letter-spacing:1px}
+.hero .stamp{font-size:52px}
+.section-title h2{font-size:21px;letter-spacing:.2px}
+.layout{grid-template-columns:minmax(0,1fr) 350px;gap:22px}
+.categories{gap:10px;margin-bottom:20px}
+.cat{background:#eeede8;border:1px solid transparent;padding:10px 18px;font-size:14px}
+.cat.active{background:#173d31;color:#fff}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.product{border:1px solid #eeece5;border-radius:18px;padding:15px;min-height:140px;gap:14px;box-shadow:0 5px 18px #1d30220a;transition:transform .18s,box-shadow .18s}
+.product:active{transform:scale(.985)}
+.foodpic{width:94px;height:94px;border-radius:15px;background:linear-gradient(145deg,#f5eee2,#e9e1d2);font-size:42px}
+.pinfo h3{font-size:16px;line-height:1.35}
+.pinfo p{font-size:12px}
+.price{font-size:17px;color:#b95c32}
+.add{padding:9px 16px;border-radius:24px;font-weight:650}
+.cart{border-radius:20px;padding:19px;top:90px;box-shadow:0 8px 30px #183a2b12}
+.cart h2{font-size:19px}
+.primary{border-radius:13px;background:#173d31;min-height:48px;font-size:15px}
+.panel,.order{border-radius:16px}
+.tab{padding:11px 17px}
+.stat{background:#f2f1eb;border-radius:14px;padding:15px}
+.stat strong{font-size:22px}
+.profitline{font-size:18px;margin:16px 0 6px;color:#173d31}
+.switchline{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
+.switchline input{width:18px;height:18px;accent-color:#173d31}
+#tab-monthly .stats{grid-template-columns:repeat(3,1fr)}
+#tab-monthly .stat strong{font-size:20px}
+@media(min-width:761px) and (max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 310px}.products{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .wrap{padding:14px 13px 110px}.hero{padding:23px 20px;border-radius:18px}.hero h1{font-size:23px}
+ .layout{grid-template-columns:1fr}.products{grid-template-columns:1fr}
+ .product{min-height:126px}.foodpic{width:86px;height:86px}
+ .cart{position:sticky;bottom:8px;top:auto;z-index:4;box-shadow:0 5px 28px #142d2040;border:1px solid #dedbd2}
+ #tab-monthly .stats{grid-template-columns:repeat(2,1fr)}
+ .top{padding:12px 13px}
+}
+@media(min-width:761px) and (max-width:1100px){.wrap{padding-left:16px;padding-right:16px}}
